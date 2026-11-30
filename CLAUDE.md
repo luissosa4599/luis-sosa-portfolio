@@ -142,7 +142,9 @@ Estilo general en ambos temas, a partir del Liquid Glass de Apple (iOS 26) y su 
   - `lib/palette.ts`: tienda sobre localStorage con `useSyncExternalStore` (como `i18n.tsx`). Claves: `portfolio-palette`, `portfolio-glass` y `portfolio-appearance-lock`.
 - **Sin destello del azul:** `PALETTE_BOOT_SCRIPT` va en el `<head>` (`layout.tsx`) y aplica `data-palette` y `--glass-opacity` antes del primer pintado (verificado: antes de `DOMContentLoaded`). El servidor siempre pinta azul.
 - **Apariencia al azar y candado (2026-11-18):**
-  - Con el candado abierto, cada recarga sortea paleta (las 6) y cristal (0.35–0.90 en pasos de 0.05). Lo hace `PALETTE_BOOT_SCRIPT` antes del primer pintado y lo guarda, para que el panel muestre lo que salió.
+  - **Primera visita: azul** y cristal por defecto, sin sortear (2026-11-30). El usuario quiere que los reclutadores vean el tono más formal. Se reconoce porque no hay candado ni nada guardado: el script abre el candado y no aplica nada (queda lo que pinta el servidor).
+  - Desde la siguiente carga, con el candado abierto, cada recarga sortea paleta (las 6) y cristal (0.35–0.90 en pasos de 0.05). Lo hace `PALETTE_BOOT_SCRIPT` antes del primer pintado y lo guarda, para que el panel muestre lo que salió.
+    - Una pestaña nueva también es una carga: si el reclutador abre un caso de estudio en otra pestaña, ahí ya sale sorteado. Navegar con los enlaces del sitio no recarga.
   - Claro/oscuro no se sortea: sigue al sistema o a lo elegido.
   - **Candado** (`portfolio-appearance-lock`, "1"/"0"): cerrado, se aplica lo guardado. Elegir color, cristal o tema a mano lo cierra solo (`setPalette`, `setGlass` y `chooseMode` llaman a `setLocked(true)`).
   - **🎲 Sortear** (`shuffleAppearance`): cambia al momento a otra paleta y otro cristal sin tocar el candado.
