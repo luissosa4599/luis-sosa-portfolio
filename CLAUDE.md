@@ -106,7 +106,8 @@ Todos los colores salen de **un solo tono** (`--hue`) en **OKLCH** (`app/globals
   - `accent-fg` → acento como texto.
   - `accent-glow` y `accent-deep` → brillos y degradados.
   - `ink` e `ink-deep` → bloques oscuros teñidos del color.
-  - `success` (verde menta, fijo en todas las paletas) → estados: "disponible", puesto actual. Texto en `text-success-fg`.
+  - `success` (verde menta, fijo en todas las paletas) → estados: "disponible" (About y Contacto). Texto en `text-success-fg`.
+    - **No usarlo como decoración.** El puesto actual de Experiencia lo tenía y al usuario le pareció que "rompe con toda la página" (2026-11-30): la línea y los puntos van en `accent`.
   - `--blob-a` y `--blob-b` → manchas de luz. Usar `radial-gradient(circle closest-side, …)` para que no se vea el borde del disco.
 - **Bloques de tinta en ambos temas:** Contact (`surface-ink`) y el footer (`surface-ink bg-ink-deep`). `.surface-ink` reusa los tokens del tema oscuro dentro del tema claro; su regla de fondo vive en `@layer components` para que `bg-*` la pueda cambiar.
 - **Prohibido escribir colores a mano** (`hsl(213 …)`, `#hex`, `emerald-500`) en componentes: no cambiarían con la paleta. Para transparencias del acento: `color-mix(in oklch, var(--color-accent) N%, transparent)` o `bg-accent/N`. Única excepción: `opengraph-image.tsx` (imagen estática, azul).
@@ -268,6 +269,8 @@ Reglas:
   - Si el texto subiera, cruzaría el título rotativo.
   - En scroll 0 no aplican nada, así que el LCP no cambia: medido con A/B intercalado, el ruido del equipo es mayor que cualquier diferencia.
 - **Línea de Experiencia:** `.timeline-fill` crece con `scale: 1 0 → 1` y su punta queda siempre al 60 % de la pantalla (rango `cover 40svh` → `cover calc(100% - 60svh)`). Cada `.timeline-dot` se prende (relleno, halo y escala 1.2) cuando la punta lo alcanza. Debajo queda un riel tenue (`bg-accent/15`).
+  - Todos los puntos son iguales, incluido el del puesto actual: sin parpadeo y sin verde (2026-11-30). "Present" en la fecha ya lo distingue.
+  - **La columna del punto lleva `self-start`.** Es hija de un `flex` y se estiraba al alto de la tarjeta (850 px): el anillo `animate-ping` (`absolute inset-0`) que tenía el puesto actual se volvió una franja verde de 23 × 1386 px parpadeando detrás de toda la tarjeta. Cualquier decoración `absolute inset-0` dentro de un hijo de `flex` toma el alto de la fila.
 - **Apertura de Contacto:** `.contact-open` lleva `clip-path` de `inset(7% 6% 0 round 3rem)` a `inset(0)` mientras el bloque sube. El `to` es explícito porque de `inset()` a `none` no se interpola.
 - **Las escenas de Contacto usan el rango `entry`** (`.contact-open .scene`), no `cover` en svh.
   - Contacto es lo último de la página: al llegar abajo ya no queda scroll para completar 45svh. Los botones se quedaban entre el 11 y el 57 % de su entrada, más chicos y a alturas distintas.

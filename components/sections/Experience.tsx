@@ -164,24 +164,17 @@ export function Experience() {
           <div aria-hidden className="absolute left-[6px] top-2 bottom-2 w-[2px] bg-accent/15" />
           <div
             aria-hidden
-            className="timeline-fill absolute left-[6px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-success via-accent to-accent"
+            className="timeline-fill absolute left-[6px] top-2 bottom-2 w-[2px] bg-accent"
           />
 
           <div className="flex flex-col gap-10">
-            {EXPERIENCE.map((item, i) => (
+            {EXPERIENCE.map((item) => (
               <div key={item.company} className="flex gap-6">
-                  {/* Dot */}
-                  <div className="relative z-10 shrink-0 mt-1.5">
-                    {/* Puesto actual: punto verde que pulsa (verde de estados, como el
-                        "Listo para cobrar" de Cumulus); los anteriores, anillo del acento */}
-                    {i === 0 && (
-                      <span className="absolute inset-0 rounded-full bg-success opacity-60 animate-ping" />
-                    )}
-                    <span
-                      className={`relative block w-3.5 h-3.5 rounded-full border-2 ${
-                        i === 0 ? "bg-success border-success" : "timeline-dot bg-background border-accent"
-                      }`}
-                    />
+                  {/* Punto: todos en el color de la paleta, se prenden cuando la línea los
+                      alcanza. self-start: sin él, la columna se estira al alto de la tarjeta.
+                      Ahí llegó a pulsar un anillo verde de 23 × 1386 px detrás de la primera. */}
+                  <div className="relative z-10 shrink-0 self-start mt-1.5">
+                    <span className="timeline-dot relative block w-3.5 h-3.5 rounded-full border-2 bg-background border-accent" />
                   </div>
 
                   {/* Card: la escena es la propia tarjeta de cristal (ver FadeIn) */}
