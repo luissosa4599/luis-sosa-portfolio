@@ -212,7 +212,8 @@ function ProjectCard({ project, style }: { project: ProjectEntry; style?: React.
 // ─── Section ──────────────────────────────────────────────────────────────────
 // Cartas apiladas (globals.css, "Cartas apiladas"): cada tarjeta se queda fija arriba
 // (sticky, un escalón más abajo que la anterior) y la siguiente sube encima mientras la
-// de abajo se encoge y se oscurece, según el avance de la pila (--stack) por la pantalla.
+// de abajo se atenúa, según el avance de la pila (--stack) por la pantalla. Todas tienen el
+// mismo ancho, para que sus orillas queden alineadas.
 
 export function Projects() {
   const { language } = useLanguage()
@@ -231,7 +232,7 @@ export function Projects() {
               className="stack-item"
               style={{ "--i": i, "--rev": projects.length - 1 - i } as React.CSSProperties}
             >
-              <div className="stack-card relative">
+              <div className="relative">
                 {/* Llega creciendo desde abajo antes de fijarse (la escena es la tarjeta) */}
                 <ProjectCard project={project} style={sceneVars("zoom")} />
                 <div aria-hidden className="stack-dim pointer-events-none absolute inset-0 rounded-3xl bg-background" />

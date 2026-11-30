@@ -446,17 +446,21 @@ body {
 
 /* ─── Cartas apiladas (Proyectos) ───────────────────────────────────────────────
    Cada .stack-item es sticky, un escalón (--stack-step) más abajo que el anterior, así que
-   la siguiente tarjeta sube y se queda encima. La pila declara una línea de tiempo con
-   nombre (view-timeline: --stack) que sus descendientes usan sin timeline-scope: mientras
-   la pila cruza el borde superior (exit-crossing), la tarjeta i se encoge y se oscurece en
-   su tramo [i/n, (n−1)/n]. Cuanto más abajo en la pila (--rev), más pequeña y oscura.
-   Sin soporte o con reducir movimiento se apilan igual (sticky es layout), sin encogerse. */
+   la siguiente tarjeta sube y se queda encima. Todas miden lo mismo de ancho: las orillas
+   quedan alineadas con la de enfrente y con el título (antes se encogían y sus orillas se
+   veían escalonadas hacia adentro, con esquinas cortadas). El escalón es igual al radio de
+   la esquina (rounded-3xl = 1.5rem), para que cada tarjeta de atrás asome completa.
+   La pila declara una línea de tiempo con nombre (view-timeline: --stack) que sus
+   descendientes usan sin timeline-scope: mientras la pila cruza el borde superior
+   (exit-crossing), la tarjeta i se atenúa (.stack-dim) en su tramo [i/n, (n−1)/n]. Cuanto
+   más abajo en la pila (--rev), más atenuada: lo que asoma se lee como orilla, no como
+   contenido cortado. Sin soporte se apilan igual (sticky es layout), sin atenuarse. */
 
 .stack {
   view-timeline: --stack;
   /* Debajo del título fijo de la sección (header + una línea de título + aire) */
   --stack-top: calc(var(--head-top) + var(--title-size) * 1.1 + 2rem);
-  --stack-step: 1rem;
+  --stack-step: 1.5rem;
 }
 
 /* Las tres se sostienen apiladas 30 svh antes de irse juntas. Tiene que ser contenido (no
@@ -467,39 +471,29 @@ body {
   height: 30svh;
 }
 
-@media (min-width: 768px) {
-  .stack { --stack-step: 1.25rem; }
-}
-
+/* Salir juntas: sticky suelta cada tarjeta cuando el borde inferior de su MARGEN llega al
+   final de la pila. Con el margen inferior = escalones que le faltan hasta la de enfrente
+   (--rev × escalón), todas llegan a la misma altura y se sueltan a la vez. El aire entre
+   tarjetas va arriba (margin-top), porque abajo adelantaba la salida de las de atrás:
+   con 12svh abajo, se iban ~100 px antes que la de enfrente y asomaban con el texto
+   cortado. Supone tarjetas de la misma altura (hoy 322 px en escritorio y 474 en celular). */
 .stack-item {
   position: sticky;
   top: calc(var(--stack-top) + var(--i) * var(--stack-step));
-  margin-bottom: 12svh;
+  margin-bottom: calc(var(--rev) * var(--stack-step));
 }
 
-.stack-item:last-child { margin-bottom: 0; }
-
-.stack-card { transform-origin: 50% 0; }
+.stack-item + .stack-item { margin-top: 12svh; }
 
 .stack-dim { opacity: 0; }
 
-@keyframes stack-shrink {
-  to { scale: calc(1 - var(--rev) * 0.05); }
-}
-
+/* La de justo atrás (rev 1) a 0.6 y la del fondo (rev 2) a 0.85: con menos, en los 24 px que
+   asoman se leían pedazos de captura y de la etiqueta "Featured". */
 @keyframes stack-darken {
-  to { opacity: calc(var(--rev) * 0.28); }
+  to { opacity: calc(min(var(--rev), 1) * 0.6 + max(var(--rev) - 1, 0) * 0.25); }
 }
 
 @supports (animation-timeline: view()) {
-  .stack-card {
-    animation: stack-shrink linear both;
-    animation-timeline: --stack;
-    animation-range:
-      exit-crossing calc(var(--i) / var(--cards) * 100%)
-      exit-crossing calc((var(--cards) - 1) / var(--cards) * 100%);
-  }
-
   .stack-dim {
     animation: stack-darken linear both;
     animation-timeline: --stack;
@@ -591,7 +585,7 @@ body {
   .approach-scene { height: auto; }
   .scene, .scene-in, .parallax,
   .hero-layer-title, .hero-layer-body, .timeline-fill, .timeline-dot, .contact-open,
-  .stack-card, .stack-dim { animation: none !important; }
+  .stack-dim { animation: none !important; }
 }
 
 /* Barra de progreso de lectura (SectionProgress): crece con el scroll de la página.

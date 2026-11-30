@@ -196,7 +196,13 @@ Scroll-driven animations (`animation-timeline: view()`): la animación avanza y 
 - **Cascada con `stagger`** (`--i`): en una línea de tiempo de scroll no hay `delay`, así que cada paso retrasa el rango `--scene-step` (3 svh). Lo usan la columna de Research y los botones de Contacto.
 - **`overflow-clip`, nunca `overflow-hidden`, en un ancestro de algo animado:** `hidden` crea un contenedor de scroll y `view()` se mediría contra él (quieto). Ya están en clip Hero, Work (sección, tarjeta y marco de la captura), Research, Approach y Contact.
 - **Cartas apiladas (Proyectos):** cada `.stack-item` es `sticky`, un escalón (`--stack-step`) más abajo que el anterior, y la siguiente tarjeta sube encima.
-  - La pila declara `view-timeline: --stack`, y sus descendientes la usan sin `timeline-scope`. Mientras la pila cruza el borde superior (`exit-crossing`), la tarjeta i se encoge (hasta 1 − 0.05·rev) y se oscurece (`.stack-dim`) en su tramo [i/n, (n−1)/n].
+  - La pila declara `view-timeline: --stack`, y sus descendientes la usan sin `timeline-scope`. Mientras la pila cruza el borde superior (`exit-crossing`), la tarjeta i se atenúa (`.stack-dim`) en su tramo [i/n, (n−1)/n]: 0.6 la de justo atrás y 0.85 la del fondo.
+  - **Mismo ancho, sin encogerse (2026-11-30).** Antes se encogían (1 − 0.05·rev) y al usuario le parecían "mal alineadas": las orillas quedaban 26 y 52 px hacia adentro y, como asomaban 20 px (menos que el radio de 24), se veían esquinas cortadas y pedazos de captura y de "Featured".
+    - Ahora el escalón (`--stack-step`) es 1.5rem, igual al radio de `rounded-3xl`, y las orillas coinciden con la de enfrente y con el título.
+  - **Salen juntas:** `sticky` suelta cada tarjeta cuando el borde inferior de su **margen** llega al final de la pila.
+    - Con `margin-bottom: 12svh` en todas menos la última, las de atrás se iban ~100 px antes que la de enfrente y asomaban con el texto cortado (medido a 390, 1536 y 1920).
+    - Ahora `margin-bottom` = `--rev` × escalón (todas llegan a la misma altura) y el aire entre tarjetas va en `margin-top` (`.stack-item + .stack-item`).
+    - Supone tarjetas de la misma altura (hoy 322 px en escritorio y 474 en celular). Si una cambia de alto, revisar la salida.
   - `.stack::after` (30 svh) sostiene las tres apiladas antes de irse. Tiene que ser contenido, no `padding`: `sticky` se suelta cuando el borde del contenido del contenedor lo alcanza.
   - Las tarjetas son anchas (captura a la izquierda, texto a la derecha; en celular, una sobre otra).
   - Verificado igual en Chrome, WebKit y Firefox.
@@ -230,7 +236,7 @@ Reglas:
 - **La escena debe ser el propio elemento de cristal** (`<ScrollReveal as="article" className="glass-panel …">`), nunca un envoltorio. La animación en el propio elemento no afecta su desenfoque.
 - Así quedaron Experience (la tarjeta, sin el punto), Testimonials (la `figure`), Contact (cada botón es su escena), los botones del hero (cada uno lleva `.hero-layer-body`), las tarjetas de Proyectos y los íconos de Research (`.orbit-badge`).
 - **Animaciones por tiempo con `fill: backwards`** (`.enter-rise`, `.enter-down`): se sueltan al terminar y el estado final es el mismo.
-- Animar `translate` o `scale` en un ancestro sí está bien (`.stack-card`, `.parallax`).
+- Animar `translate`, `rotate` o `scale` en un ancestro sí está bien (`.parallax`, `.orbit`).
 - **Para probar:** poner un texto de color nítido detrás del cristal (fijo, `z-index: 0`). Si se lee, está roto; si sale como brillo, desenfoca. Compararlo contra fondos difusos (manchas de luz) no detecta el problema.
 
 ### Inmersivo (lo que `main` tiene además de `base-4-escenas`)
