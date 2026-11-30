@@ -97,14 +97,19 @@ function Badge({
   icon,
   wrapperStyle,
   orbitFrom,
+  orbitTo,
 }: {
   icon: ReactNode
   wrapperStyle?: React.CSSProperties
   /** Ángulo desde el que llega orbitando alrededor del centro del visual */
   orbitFrom: string
+  /** Cuánto más gira al salir, en el mismo sentido (globals.css, orbit-out) */
+  orbitTo: string
 }) {
   return (
-    <div className="orbit absolute inset-0 z-20 pointer-events-none" style={{ "--orbit-from": orbitFrom } as React.CSSProperties}>
+    // z-10: encima del círculo y debajo del título fijo (.section-head, z-20). Con z-20, al
+    // orbitar de salida pasaban por encima del título y asomaban sobre el header.
+    <div className="orbit absolute inset-0 z-10 pointer-events-none" style={{ "--orbit-from": orbitFrom, "--orbit-to": orbitTo } as React.CSSProperties}>
     <div className="absolute" style={wrapperStyle}>
       <div className="orbit-counter">
       <div
@@ -244,10 +249,10 @@ export function Research() {
           <div className="flex items-center justify-center">
             <div className="relative w-full max-w-[480px] aspect-[480/520] flex items-center justify-center">
 
-              <Badge icon={<Eye size={22} />}      wrapperStyle={{ top: "9%",  left: "26%" }}    orbitFrom="-150deg" />
-              <Badge icon={<Search size={22} />}   wrapperStyle={{ top: "30%", right: "3%" }}    orbitFrom="-110deg" />
-              <Badge icon={<Award size={22} />}    wrapperStyle={{ bottom: "26%", left: "4%" }}  orbitFrom="-200deg" />
-              <Badge icon={<ScanFace size={22} />} wrapperStyle={{ bottom: "9%", right: "24%" }} orbitFrom="-170deg" />
+              <Badge icon={<Eye size={22} />}      wrapperStyle={{ top: "9%",  left: "26%" }}    orbitFrom="-150deg" orbitTo="250deg" />
+              <Badge icon={<Search size={22} />}   wrapperStyle={{ top: "30%", right: "3%" }}    orbitFrom="-110deg" orbitTo="220deg" />
+              <Badge icon={<Award size={22} />}    wrapperStyle={{ bottom: "26%", left: "4%" }}  orbitFrom="-200deg" orbitTo="300deg" />
+              <Badge icon={<ScanFace size={22} />} wrapperStyle={{ bottom: "9%", right: "24%" }} orbitFrom="-170deg" orbitTo="270deg" />
 
               {/* Detection circle — centered */}
               <FadeIn direction="zoom">

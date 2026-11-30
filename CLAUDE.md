@@ -256,6 +256,10 @@ Reglas:
   - El visual se ve también en celular, con tamaño fluido.
   - `.research-reticle` (anillo y marcas cardinales) gira de −140° a 140° mientras el visual cruza la pantalla.
   - Cada ícono llega orbitando alrededor del centro: `.orbit` gira una capa del tamaño del visual y `.orbit-counter` contragira para que el ícono quede derecho.
+  - **Salida (2026-11-30):** siguen orbitando en el mismo sentido (`--orbit-to`, 220–300° según el ícono), acelerando, mientras el borde inferior del visual baja de 60svh a 10svh. En el último tramo se achican a 0.4 y se desvanecen. Antes se quedaban quietas mientras el círculo se iba.
+    - El tramo termina en 10svh, no en el borde, y la curva es un `ease-in` suave: arriba lo tapa el título fijo, y con el tramo hasta el borde solo se veían ~100° del giro.
+    - El contragiro y el desvanecido de salida usan la línea de tiempo de la capa (`view-timeline: --orbit` en `.orbit`), no la suya: medida sobre el ícono (56 px), el contragiro no coincidía con el giro y el ícono se ladeaba.
+  - La capa de órbita va en `z-10`, debajo del título fijo (`.section-head`, `z-20`). Con `z-20` y por ir después en el DOM, las burbujas pasaban por encima del título y asomaban sobre el header al orbitar.
   - El desvanecido va en el propio ícono (`.orbit-badge`), porque tiene desenfoque (ver "Cristal y animaciones").
 - **Approach, "reparto" (escena fija):**
   - `.approach-scene` mide 100svh + 4 × 45svh y su escenario es `sticky`.

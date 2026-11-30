@@ -509,7 +509,10 @@ body {
    - Research: la retícula gira con el scroll mientras el visual cruza la pantalla; cada
      ícono llega orbitando alrededor del centro (.orbit gira la capa, .orbit-counter
      contragira para que el ícono quede derecho, .orbit-badge se desvanece en el propio ícono
-     porque tiene desenfoque).
+     porque tiene desenfoque). Al salir siguen orbitando en el mismo sentido (--orbit-to,
+     220–300°), acelerando, y al final se achican y se desvanecen. Antes se quedaban quietas
+     mientras el círculo se iba. Contragiro y desvanecido usan la línea de tiempo de la capa
+     (--orbit), no la suya: medida sobre el ícono, el contragiro no coincidía con el giro.
    - Enfoque: reparto. .approach-scene mide 100svh + 4 × 45svh y su escenario es sticky; con
      su línea de tiempo (contain = lo que dura fijo), la tarjeta k llega desde (--dx, --dy,
      --dr) en el tramo [k × 22 %, k × 22 % + 18 %]. Debajo de md las tarjetas comparten la
@@ -538,6 +541,21 @@ body {
   from { opacity: 0; }
 }
 
+/* Salida: sigue el giro y sube con el círculo (que sale a --out-y) */
+@keyframes orbit-out {
+  to { rotate: var(--orbit-to); translate: 0 var(--out-y); }
+}
+
+@keyframes orbit-counter-out {
+  to { rotate: calc(-1 * var(--orbit-to)); scale: 0.4; }
+}
+
+@keyframes orbit-fade-out {
+  to { opacity: 0; }
+}
+
+.orbit { view-timeline: --orbit; }
+
 .approach-scene {
   view-timeline: --approach;
   height: calc(100svh + 4 * 45svh);
@@ -564,14 +582,35 @@ body {
     animation-range: cover 0% cover 100%;
   }
 
-  .orbit, .orbit-counter, .orbit-badge {
-    animation-timeline: view();
-    animation-range: cover 5% cover 45%;
+  /* Llegan mientras el visual sube (cover 5 → 45 %) y se van mientras su borde inferior
+     baja de 60svh a 10svh. Termina antes del borde porque arriba lo tapa el título fijo: con
+     el tramo hasta el borde y una curva más cargada al final, solo se veían ~100° del giro.
+     Los tramos no se cruzan: en medio no hay nada aplicado. */
+  .orbit {
+    animation:
+      orbit-in cubic-bezier(0.2, 0.7, 0.25, 1) backwards,
+      orbit-out cubic-bezier(0.42, 0, 1, 1) forwards;
+    animation-timeline: view(), view();
+    animation-range: cover 5% cover 45%, cover calc(100% - 60svh) cover calc(100% - 10svh);
   }
-  .orbit         { animation-name: orbit-in;      animation-timing-function: cubic-bezier(0.2, 0.7, 0.25, 1); animation-fill-mode: backwards; }
-  .orbit-counter { animation-name: orbit-counter; animation-timing-function: cubic-bezier(0.2, 0.7, 0.25, 1); animation-fill-mode: backwards; }
-  /* El ícono mide su propia posición (es chico): aparece apenas entra a la pantalla */
-  .orbit-badge   { animation-name: orbit-fade;    animation-timing-function: linear;                      animation-fill-mode: backwards; animation-range: cover 0% cover 18%; }
+
+  .orbit-counter {
+    animation:
+      orbit-counter cubic-bezier(0.2, 0.7, 0.25, 1) backwards,
+      orbit-counter-out cubic-bezier(0.42, 0, 1, 1) forwards;
+    animation-timeline: --orbit, --orbit;
+    animation-range: cover 5% cover 45%, cover calc(100% - 60svh) cover calc(100% - 10svh);
+  }
+
+  /* Entrada: el ícono mide su propia posición (es chico) y aparece apenas entra a la
+     pantalla. Salida: con la capa, en el último tramo del giro. */
+  .orbit-badge {
+    animation:
+      orbit-fade linear backwards,
+      orbit-fade-out linear forwards;
+    animation-timeline: view(), --orbit;
+    animation-range: cover 0% cover 18%, cover calc(100% - 28svh) cover calc(100% - 10svh);
+  }
 
   .approach-card {
     animation: deal-in cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
