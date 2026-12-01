@@ -512,11 +512,7 @@ body {
      porque tiene desenfoque). Al salir siguen orbitando en el mismo sentido (--orbit-to,
      220–300°), acelerando, y al final se achican y se desvanecen. Antes se quedaban quietas
      mientras el círculo se iba. Contragiro y desvanecido usan la línea de tiempo de la capa
-     (--orbit), no la suya: medida sobre el ícono, el contragiro no coincidía con el giro.
-   - Enfoque: reparto. .approach-scene mide 100svh + 4 × 45svh y su escenario es sticky; con
-     su línea de tiempo (contain = lo que dura fijo), la tarjeta k llega desde (--dx, --dy,
-     --dr) en el tramo [k × 22 %, k × 22 % + 18 %]. Debajo de md las tarjetas comparten la
-     misma celda (un mazo); desde md caen en la cuadrícula de 2×2. */
+     (--orbit), no la suya: medida sobre el ícono, el contragiro no coincidía con el giro. */
 
 .word { display: inline-block; }
 
@@ -555,19 +551,6 @@ body {
 }
 
 .orbit { view-timeline: --orbit; }
-
-.approach-scene {
-  view-timeline: --approach;
-  height: calc(100svh + 4 * 45svh);
-}
-
-@media (max-width: 767px) {
-  .approach-deck > .approach-card { grid-area: 1 / 1; align-self: start; }
-}
-
-@keyframes deal-in {
-  from { opacity: 0; translate: var(--dx) var(--dy); rotate: var(--dr); scale: 0.8; }
-}
 
 @supports (animation-timeline: view()) {
   .word {
@@ -611,17 +594,10 @@ body {
     animation-timeline: view(), --orbit;
     animation-range: cover 0% cover 18%, cover calc(100% - 28svh) cover calc(100% - 10svh);
   }
-
-  .approach-card {
-    animation: deal-in cubic-bezier(0.2, 0.75, 0.25, 1) backwards;
-    animation-timeline: --approach;
-    animation-range: contain calc(var(--k) * 22%) contain calc(var(--k) * 22% + 18%);
-  }
 }
 
 @media print {
-  .word, .research-reticle, .orbit, .orbit-counter, .orbit-badge, .approach-card { animation: none !important; }
-  .approach-scene { height: auto; }
+  .word, .research-reticle, .orbit, .orbit-counter, .orbit-badge { animation: none !important; }
   .scene, .scene-in, .parallax,
   .hero-layer-title, .hero-layer-body, .timeline-fill, .timeline-dot, .contact-open,
   .stack-dim { animation: none !important; }

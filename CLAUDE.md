@@ -111,15 +111,15 @@ Todos los colores salen de **un solo tono** (`--hue`) en **OKLCH** (`app/globals
   - `--blob-a` y `--blob-b` → manchas de luz. Usar `radial-gradient(circle closest-side, …)` para que no se vea el borde del disco.
 - **Bloques de tinta en ambos temas:** Contact (`surface-ink`) y el footer (`surface-ink bg-ink-deep`). `.surface-ink` reusa los tokens del tema oscuro dentro del tema claro; su regla de fondo vive en `@layer components` para que `bg-*` la pueda cambiar.
 - **Prohibido escribir colores a mano** (`hsl(213 …)`, `#hex`, `emerald-500`) en componentes: no cambiarían con la paleta. Para transparencias del acento: `color-mix(in oklch, var(--color-accent) N%, transparent)` o `bg-accent/N`. Única excepción: `opengraph-image.tsx` (imagen estática, azul).
-- **Auditoría (2026-11-18): 0 textos bajo WCAG AA en las 6 paletas × 2 temas.** El script convierte los colores computados (oklch/color-mix) a sRGB pintándolos en un canvas. Los auditores que solo leen `rgb()` se saltan esos textos sin avisar: así pasaron sin detectarse los números decorativos de Approach (1.2:1, ahora `aria-hidden`).
+- **Auditoría (2026-11-18): 0 textos bajo WCAG AA en las 6 paletas × 2 temas.** El script convierte los colores computados (oklch/color-mix) a sRGB pintándolos en un canvas. Los auditores que solo leen `rgb()` se saltan esos textos sin avisar: así pasaron sin detectarse los números decorativos de Approach (1.2:1; esas tarjetas ya no existen).
 
 ## Cristal (Liquid Glass) y panel de apariencia
 
 Estilo general en ambos temas, a partir del Liquid Glass de Apple (iOS 26) y su ajuste de iOS 27 (WWDC 2026): un deslizante para elegir qué tan transparente u opaco se ve el cristal. Utilidades en `globals.css`:
 
 - **`glass`** → capa flotante: píldora del header (ambos headers), botones secundarios del hero, botones de Contact, la etiqueta Destacado y el botón de subir.
-- **`glass-panel`** → tarjetas de contenido: Work, Experience, Approach, Research y Testimonials. Es más ligero, para que se vea el color de atrás.
-  - Detrás de Work y Approach van `<AmbientBlobs>` (manchas de luz con parallax, en `-z-10`), para que el cristal tenga color que mostrar.
+- **`glass-panel`** → tarjetas de contenido: Work, Experience, Research y Testimonials. Es más ligero, para que se vea el color de atrás.
+  - Detrás de Work van `<AmbientBlobs>` (manchas de luz con parallax, en `-z-10`), para que el cristal tenga color que mostrar.
 - **`glass-menu`** → menús que se abren desde el header (panel de apariencia). **Es opaco:** un `backdrop-filter` dentro de otro (la píldora del header) solo desenfoca lo que hay dentro del padre, así que el texto del hero se veía nítido detrás del menú. Incluso con 98 % de opacidad se notaba (~1.15:1 sobre fondo oscuro).
 - **El material:**
   - Tinte de la paleta con `--glass-opacity` (0.35 a 0.9, 0.6 por defecto), más desenfoque y saturación del fondo.
@@ -196,7 +196,7 @@ Scroll-driven animations (`animation-timeline: view()`): la animación avanza y 
 - **Direcciones** en `lib/scene.ts`: `up`, `left`, `right`, `zoom`, `pop` y `none`. Los recorridos son 1.5× los de la landing de Grupo Cumulus (ver "Inmersivo"). Van como variables `--in-x`, `--in-y`, `--in-s` y `--in-r` (giro).
   - En `base-4-escenas` son iguales a la landing: 80 px, ±160 px y zoom desde 0.8, con rangos de 40 y 30 svh.
 - **Cascada con `stagger`** (`--i`): en una línea de tiempo de scroll no hay `delay`, así que cada paso retrasa el rango `--scene-step` (3 svh). Lo usan la columna de Research y los botones de Contacto.
-- **`overflow-clip`, nunca `overflow-hidden`, en un ancestro de algo animado:** `hidden` crea un contenedor de scroll y `view()` se mediría contra él (quieto). Ya están en clip Hero, Work (sección, tarjeta y marco de la captura), Research, Approach y Contact.
+- **`overflow-clip`, nunca `overflow-hidden`, en un ancestro de algo animado:** `hidden` crea un contenedor de scroll y `view()` se mediría contra él (quieto). Ya están en clip Hero, Work (sección, tarjeta y marco de la captura), Research y Contact.
 - **Cartas apiladas (Proyectos):** cada `.stack-item` es `sticky`, un escalón (`--stack-step`) más abajo que el anterior, y la siguiente tarjeta sube encima.
   - La pila declara `view-timeline: --stack`, y sus descendientes la usan sin `timeline-scope`. Mientras la pila cruza el borde superior (`exit-crossing`), la tarjeta i se atenúa (`.stack-dim`) en su tramo [i/n, (n−1)/n]: 0.6 la de justo atrás y 0.85 la del fondo.
   - **Mismo ancho, sin encogerse (2026-11-30).** Antes se encogían (1 − 0.05·rev) y al usuario le parecían "mal alineadas": las orillas quedaban 26 y 52 px hacia adentro y, como asomaban 20 px (menos que el radio de 24), se veían esquinas cortadas y pedazos de captura y de "Featured".
@@ -216,7 +216,7 @@ Títulos actuales: Selected work · Skills & Tools · Experience · Research Pap
 
 Los nombres de los proyectos son `h3`, porque van dentro de "Selected work" (`h2`). Antes eran `h2`.
 
-- **Fijo:** solo el título (una línea) se queda fijo debajo del header (`.section-head`, `top: --head-top` = 4.5rem) mientras se recorre la sección. El subtítulo se va con el contenido. En Approach no hace falta: su escenario entero ya es sticky (`sticky={false}`).
+- **Fijo:** solo el título (una línea) se queda fijo debajo del header (`.section-head`, `top: --head-top` = 4.5rem) mientras se recorre la sección. El subtítulo se va con el contenido. Dentro de un escenario que ya es `sticky` no hace falta (`sticky={false}`); hoy ninguna sección lo usa.
 - **Franja:** una franja del color de la sección (`--section-bg`, prop `bg`) sube desde el borde de la pantalla y baja 2rem por debajo del título, desvaneciéndose ahí. Así el título siempre queda sobre fondo sólido y el contenido pasa por detrás. Si el degradado empezara dentro del título, el texto de abajo se asomaba detrás de su parte baja.
 - **La franja aparece solo cuando el título ya está fijo:** la sección lleva `section-scope` (`view-timeline: --sec`) y la franja se enciende en `exit-crossing 0 → 4 %`.
 - **Cartas apiladas:** `--stack-top` = header + una línea de título + 2rem, para que se fijen debajo del título (152 px en escritorio, 137 en celular).
@@ -263,12 +263,11 @@ Reglas:
     - El contragiro y el desvanecido de salida usan la línea de tiempo de la capa (`view-timeline: --orbit` en `.orbit`), no la suya: medida sobre el ícono (56 px), el contragiro no coincidía con el giro y el ícono se ladeaba.
   - La capa de órbita va en `z-10`, debajo del título fijo (`.section-head`, `z-20`). Con `z-20` y por ir después en el DOM, las burbujas pasaban por encima del título y asomaban sobre el header al orbitar.
   - El desvanecido va en el propio ícono (`.orbit-badge`), porque tiene desenfoque (ver "Cristal y animaciones").
-- **Approach, "reparto" (escena fija):**
-  - `.approach-scene` mide 100svh + 4 × 45svh y su escenario es `sticky`.
-  - Con `view-timeline: --approach` (el rango `contain` es justo lo que dura fijo), la tarjeta k llega desde `--dx`/`--dy`/`--dr` en el tramo [k × 22 %, k × 22 % + 18 %].
-  - **Escritorio:** caen en la cuadrícula de 2×2.
-  - **Debajo de `md`:** comparten la celda (`grid-area: 1 / 1`) y se apilan como un mazo; cada una se lee mientras está arriba.
-  - **Sin soporte:** la sección queda alta con el escenario fijo y las tarjetas quietas.
+- **Approach ("How I work") es una sección de lectura, a propósito tranquila (2026-12-01):**
+  - Lista (`ol`) de dos columnas en escritorio y una en celular. Cada principio lleva una línea fina arriba, el número en mono (`text-accent-fg`), el título y el párrafo.
+  - Sin tarjetas, sin cristal y sin manchas de luz. Título fijo como las demás y entrada con la escena estándar (`FadeIn`; la columna derecha va un paso después).
+  - **Antes:** una escena fija de 1.8 pantallas de scroll en la que las tarjetas llegaban volando desde ±70 % del ancho, giradas, con barra de color (una verde), brillo y número de marca de agua. Al usuario le pareció "demasiado llamativo y demasiado slide para una sección de relleno".
+  - Entre Research (la más animada) y Testimonios funciona como respiro. No volver a convertirla en escena.
 - **Auditoría de contraste:** `contrast-all.mjs` apaga las animaciones con CSS para medir en reposo, porque ya no se congelan emulando "reducir movimiento". 0 fallas en 287 textos.
 - **Verificado igual en Chrome 157, WebKit 27.2 y Firefox 159.**
 
