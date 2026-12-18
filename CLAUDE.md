@@ -58,6 +58,7 @@ components/
     Hero.tsx        — Entrada con CSS (.enter-rise); solo el título rotativo usa Framer
     TechMarquee.tsx — Cinta de tecnologías entre el hero y About. Server component, animación CSS (.marquee-track)
     About.tsx, Skills.tsx, Experience.tsx, Projects.tsx, Research.tsx, Approach.tsx, Contact.tsx
+    RequestAccess.tsx — "Pedir acceso al código" de proyectos con `private: true` y sin `githubUrl` (hoy Tempo): botón + <dialog> con formulario a Web3Forms (ver "Formulario de acceso al código")
 hooks/
   useMounted.ts       — Retorna true después de 2 requestAnimationFrame (garantiza hidratación)
   useReducedMotion.ts — En main devuelve siempre false (versión inmersiva, ver "Sistema de animaciones"); en base-4-escenas es el useReducedMotion de Framer Motion
@@ -70,6 +71,22 @@ lib/
   language.ts      — Constante LANGUAGE_STORAGE_KEY y tipo Language
   site.ts          — SITE_URL, base de metadata, robots y sitemap. Hoy es la URL de Vercel (ver docs/dominio-propio.md)
 ```
+
+## Formulario de acceso al código (2026-12-18)
+
+El repo de Tempo es privado. En su caso de estudio, en vez de "View code", `RequestAccess.tsx` abre un `<dialog>` con nombre y correo (obligatorios), empresa, usuario de GitHub y mensaje. El envío llega por correo a dev.luis.sosa@gmail.com vía **Web3Forms**, sin servidor propio.
+
+- **Clave:** `contact.accessRequestKey` en `lib/data/contact.ts`. Es pública por diseño (solo manda correos a esa cuenta).
+- **Solo desde el navegador y con `FormData`:**
+  - Con JSON (`Content-Type: application/json`) el navegador hace preflight de CORS y Web3Forms lo rechaza con 403.
+  - Desde un servidor (curl, Node) responde "Pro plan is required".
+  - Rechaza el agente "HeadlessChrome": las pruebas automáticas tienen que presentarse como Chrome normal.
+- **Antispam:** casilla oculta `botcheck`.
+- **Mientras está abierto:** `overflow: hidden` en `<html>` y `data-lenis-prevent` en el diálogo. El evento `close` lo restablece (Esc, botón, clic en el fondo).
+- **Sin animación:** es un formulario.
+- **Scripts de prueba:** `~/Documents/claude/scripts/luis-sosa-portfolio/` (ver su README). Medido: 0 textos bajo AA en los 3 estados × 2 temas; bordes de campo 3.9:1 (oscuro) y 3.2:1 (claro).
+
+**Bordes con color en todo el sitio:** `* { border-color: var(--border-color) }` en `globals.css` va fuera de `@layer` y en Tailwind v4 le gana a cualquier utilidad `border-<color>` (`border-accent/30`, `border-border-strong`…): ninguna se aplica. Los campos del formulario usan `border-muted-2/70!` para saltarlo. Moverlo a `@layer base` lo arreglaría en todo el sitio, pero cambia bordes de varias secciones: pendiente de decidir con el usuario.
 
 ## Legibilidad (contraste y tamaños)
 

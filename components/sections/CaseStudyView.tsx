@@ -6,6 +6,7 @@ import { Container } from "@/components/layout/Container"
 import { FadeIn } from "@/components/primitives/FadeIn"
 import { ScrollReveal } from "@/components/primitives/ScrollReveal"
 import { ThemedImage } from "@/components/primitives/ThemedImage"
+import { RequestAccess } from "@/components/sections/RequestAccess"
 import { getProjects } from "@/lib/data/projects"
 import { useLanguage } from "@/lib/i18n"
 import type { CaseStudyDecision, CaseStudyScreenshot } from "@/lib/types"
@@ -88,6 +89,24 @@ export function CaseStudyView({ slug }: { slug: string }) {
       caseStudy: "Case Study",
       viewLive: "View live",
       viewCode: "View code",
+      requestAccess: {
+        trigger: "Request code access",
+        title: "Request access to the code",
+        intro: "The repository is private. Tell me who you are and I'll share it with you, usually within a day.",
+        name: "Name",
+        email: "Email",
+        company: "Company",
+        github: "GitHub username",
+        githubHint: "With it I can invite you straight to the repository.",
+        message: "Message",
+        optional: "optional",
+        send: "Send request",
+        sending: "Sending…",
+        close: "Close",
+        sentTitle: "Request sent",
+        sentBody: "Thanks. I'll reply to the email you entered as soon as I share the repository.",
+        error: "It couldn't be sent. Try again or write to me at",
+      },
       context: "Context",
       myRole: "My Role",
       keyDecisions: "Key Decisions",
@@ -104,6 +123,24 @@ export function CaseStudyView({ slug }: { slug: string }) {
       caseStudy: "Caso de Estudio",
       viewLive: "Ver demo",
       viewCode: "Ver código",
+      requestAccess: {
+        trigger: "Pedir acceso al código",
+        title: "Pedir acceso al código",
+        intro: "El repositorio es privado. Dime quién eres y te lo comparto, normalmente en menos de un día.",
+        name: "Nombre",
+        email: "Correo",
+        company: "Empresa",
+        github: "Usuario de GitHub",
+        githubHint: "Con él te invito directo al repositorio.",
+        message: "Mensaje",
+        optional: "opcional",
+        send: "Enviar solicitud",
+        sending: "Enviando…",
+        close: "Cerrar",
+        sentTitle: "Solicitud enviada",
+        sentBody: "Gracias. Te respondo al correo que escribiste en cuanto te comparta el repositorio.",
+        error: "No se pudo enviar. Intenta de nuevo o escríbeme a",
+      },
       context: "Contexto",
       myRole: "Mi Rol",
       keyDecisions: "Decisiones Clave",
@@ -205,6 +242,9 @@ export function CaseStudyView({ slug }: { slug: string }) {
                   {labels.viewCode}
                   <ArrowRight size={14} />
                 </a>
+              )}
+              {!project.githubUrl && project.private && (
+                <RequestAccess project={project.title} labels={labels.requestAccess} />
               )}
             </div>
           </FadeIn>

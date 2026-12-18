@@ -11,9 +11,9 @@ const projectsByLanguage: Record<Language, ProjectEntry[]> = {
         "A real-time booking platform for shared spaces, shipped to iOS, Android and Web from one TypeScript codebase, with a .NET 10 backend, a notification microservice and a live Android app on Google Play.",
       tags: ["React Native", "Expo", "TypeScript", ".NET 10", "PostgreSQL", "Google Cloud"],
       url: "https://tempo-cyan-alpha.vercel.app",
-      githubUrl: "https://github.com/luissosa4599/booking-platform",
       featured: true,
-      private: false,
+      // Repo privado desde 2026-12-18: el caso de estudio ofrece "Pedir acceso al código"
+      private: true,
       role: "Solo Full-stack Engineer",
       timeline: "1 month",
       teamSize: "Solo",
@@ -192,9 +192,9 @@ const projectsByLanguage: Record<Language, ProjectEntry[]> = {
         "Una plataforma de reservas en tiempo real para espacios compartidos, publicada en iOS, Android y Web desde una sola base de código en TypeScript, con backend en .NET 10, un microservicio de notificaciones y una app Android en Google Play.",
       tags: ["React Native", "Expo", "TypeScript", ".NET 10", "PostgreSQL", "Google Cloud"],
       url: "https://tempo-cyan-alpha.vercel.app",
-      githubUrl: "https://github.com/luissosa4599/booking-platform",
       featured: true,
-      private: false,
+      // Repo privado desde 2026-12-18: el caso de estudio ofrece "Pedir acceso al código"
+      private: true,
       role: "Ingeniero Full-stack (solo)",
       timeline: "1 mes",
       teamSize: "Solo",
