@@ -10,10 +10,10 @@ Consultar este archivo primero. Si la información relevante ya está en la secc
 ## Al terminar cualquier tarea (feat / fix / refactor)
 Revisar si hay información nueva sobre arquitectura, patrones o decisiones técnicas que valga documentar. Si la hay, proponer agregarla o actualizarla en este archivo — la documentación es incremental, no hay obligación de documentar todo. Si hubo un cambio en la arquitectura durante la tarea, sobrescribir la sección correspondiente.
 
-## Antes de implementar cualquier cambio
-1. Diseñar un plan: qué se va a hacer, por qué y de qué manera.
-2. Revisar si en el scope entra alguna buena práctica o mejora aplicable al código existente. Solo preguntar si se encuentra algo concreto — si no hay nada que mejorar, no sugerir.
-3. Presentar plan (y mejoras si las hay) y **esperar autorización antes de tocar código**.
+## Antes de implementar un cambio
+- **Cambios de diseño, de arquitectura o que tocan varias secciones:** presentar un plan (qué, por qué y cómo) y **esperar autorización antes de tocar código**.
+- **Arreglos puntuales que pidió el usuario** (un texto, un bug, un ajuste en un componente): se hacen directo y se explica qué cambió.
+- Si en el alcance entra una buena práctica o mejora concreta para el código existente, mencionarla. Si no hay nada, no sugerir.
 
 ## Commits
 - Sin co-author. El mensaje del commit va limpio, sin líneas `Co-Authored-By`.
