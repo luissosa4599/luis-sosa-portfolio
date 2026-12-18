@@ -88,7 +88,10 @@ El repo de Tempo es privado. En su caso de estudio, en vez de "View code", `Requ
 - **Sin animación:** es un formulario.
 - **Scripts de prueba:** `~/Documents/claude/scripts/luis-sosa-portfolio/` (ver su README). Medido: 0 textos bajo AA en los 3 estados × 2 temas; bordes de campo 3.9:1 (oscuro) y 3.2:1 (claro).
 
-**Bordes con color en todo el sitio:** `* { border-color: var(--border-color) }` en `globals.css` va fuera de `@layer` y en Tailwind v4 le gana a cualquier utilidad `border-<color>` (`border-accent/30`, `border-border-strong`…): ninguna se aplica. Los campos del formulario usan `border-muted-2/70!` para saltarlo. Moverlo a `@layer base` lo arreglaría en todo el sitio, pero cambia bordes de varias secciones: pendiente de decidir con el usuario.
+**Bordes con color (arreglado el 2026-12-18):** `* { border-color: var(--border-color) }` de `globals.css` estaba fuera de `@layer`, y en Tailwind v4 eso le gana a toda utilidad: ningún `border-<color>` se aplicaba, ni el borde del cristal (`--glass-rim`). Ahora va en `@layer base`.
+- Cambiaron 34 de 184 bordes en `/`: lo único que se nota a simple vista son los puntos de la línea de Experiencia (`border-2 border-accent`, antes casi invisibles). El borde del cristal, los badges con `border-accent/N` y `border-success/25` cambian poco.
+- **Cualquier regla base nueva** (`*`, `html`, `body`, etiquetas) **va dentro de `@layer base`**, o les ganará a las utilidades.
+- `~/Documents/claude/scripts/luis-sosa-portfolio/comparar-bordes.mjs` y `comparar-capturas.mjs` comparan el sitio publicado contra la compilación local.
 
 ## Legibilidad (contraste y tamaños)
 

@@ -36,10 +36,8 @@ export interface RequestAccessLabels {
 
 type Estado = "idle" | "sending" | "sent" | "error"
 
-// El `!` es necesario: `* { border-color }` de globals.css va fuera de @layer y le gana a
-// cualquier utilidad border-<color>. Sin él, el borde quedaba en 1.2:1 contra el diálogo.
 const inputClass =
-  "w-full rounded-2xl border border-muted-2/70! bg-surface px-4 py-2.5 text-body text-foreground " +
+  "w-full rounded-2xl border border-muted-2/70 bg-surface px-4 py-2.5 text-body text-foreground " +
   "placeholder:text-muted-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
 
 export function RequestAccess({ project, labels }: { project: string; labels: RequestAccessLabels }) {

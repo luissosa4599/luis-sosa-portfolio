@@ -185,8 +185,12 @@
 
 /* ─── Base styles ─────────────────────────────────────────────────────────── */
 
-* {
-  border-color: var(--border-color);
+/* En @layer base para que las utilidades (border-accent/30, el borde del cristal…) le ganen.
+   Fuera de capa le ganaba a todas: hasta el 2026-12-18 ningún border-<color> se aplicaba. */
+@layer base {
+  * {
+    border-color: var(--border-color);
+  }
 }
 
 /* ─── Theme transition ────────────────────────────────────────────────────── */
