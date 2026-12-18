@@ -81,7 +81,9 @@ El repo de Tempo es privado. En su caso de estudio, en vez de "View code", `Requ
   - Con JSON (`Content-Type: application/json`) el navegador hace preflight de CORS y Web3Forms lo rechaza con 403.
   - Desde un servidor (curl, Node) responde "Pro plan is required".
   - Rechaza el agente "HeadlessChrome": las pruebas automáticas tienen que presentarse como Chrome normal.
-- **Antispam:** casilla oculta `botcheck`.
+- **Antispam:** casilla oculta `botcheck`, más el panel de Web3Forms: "Advanced Spam Filter" encendido, nivel Basic, sin captcha.
+  - "Restrict to Domains" es de Pro: con el plan gratis la clave sirve desde cualquier sitio. Lo peor es spam o gastar los 250 envíos al mes; si pasa, crear otra clave y cambiarla aquí.
+  - El nivel de spam no se sube mientras no llegue spam: podría descartar solicitudes reales.
 - **Mientras está abierto:** `overflow: hidden` en `<html>` y `data-lenis-prevent` en el diálogo. El evento `close` lo restablece (Esc, botón, clic en el fondo).
 - **Sin animación:** es un formulario.
 - **Scripts de prueba:** `~/Documents/claude/scripts/luis-sosa-portfolio/` (ver su README). Medido: 0 textos bajo AA en los 3 estados × 2 temas; bordes de campo 3.9:1 (oscuro) y 3.2:1 (claro).
